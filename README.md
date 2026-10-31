@@ -54,7 +54,7 @@ darktable is installed inside the VM under:
 The current tested release is:
 
 ```
-darktable 5.6.1
+darktable 5.6.2
 Ubuntu 26.04.1 LTS
 ```
 
@@ -69,7 +69,7 @@ AI support is enabled.
 The resulting build reports:
 
 ```
-darktable 5.6.1 [linux]
+darktable 5.6.2 [linux]
 Copyright (C) 2012-2026 Johannes Hanika and other contributors.
 
 Compile options:
@@ -95,11 +95,14 @@ Compile options:
   OpenEXR                -> ENABLED
   WebP                   -> ENABLED
   AI                     -> ENABLED
+
+See https://www.darktable.org/resources/ for detailed documentation.
+See https://github.com/darktable-org/darktable/issues/new/choose to report bugs.
 ```
 
 Release:
 
-https://github.com/per2jensen/dt-on-ubuntu/releases/tag/DT561-2604
+https://github.com/per2jensen/dt-on-ubuntu/releases/tag/DT562-2604
 
 # What the scripts do
 
@@ -115,13 +118,13 @@ The VM installation script:
 * installs darktable
 * runs `darktable --version` to show the resulting feature set
 
-# How to compile darktable 5.6.1 for Ubuntu 26.04 in a VM
+# How to compile darktable 5.6.2 for Ubuntu 26.04 in a VM
 
 Clone the repository:
 
 ```
 git clone https://github.com/per2jensen/dt-on-ubuntu.git
-cd dt-on-ubuntu/26.04/DT561
+cd dt-on-ubuntu/26.04/DT562
 ```
 
 Make the launcher executable:
@@ -150,7 +153,7 @@ multipass purge
 
 Then run:
 
-```
+```bash
 ./install_in_vm.sh
 ```
 
@@ -160,14 +163,14 @@ again.
 
 To enter the VM:
 
-```
+```bash
 multipass shell ubuntu2604-DTcompile
 ```
 
-The build log for darktable 5.6.1 is:
+The build log for darktable 5.6.2 is:
 
-```
-less DT-5.6.1.log
+```bash
+less DT-5.6.2.log
 ```
 
 The log contains the output from configuration and compilation.
@@ -190,15 +193,15 @@ Then run:
 My builds are installed in versioned directories under `~/programmer`, for example:
 
 ```text
-~/programmer/darktable-5.6.1
+~/programmer/darktable-5.6.2
 ```
 
 I use a stable symbolic link, `~/programmer/darktable`, to select the version currently in use:
 
 ```text
 $ ls -ld ~/programmer/darktable*
-lrwxrwxrwx 1 pj pj 15 Aug 31 21:10 /home/pj/programmer/darktable -> darktable-5.6.1
-drwxrwxr-x 1 pj pj 22 Sep 26 10:51 /home/pj/programmer/darktable-5.6.1
+lrwxrwxrwx 1 pj pj 15 Aug 31 21:10 /home/pj/programmer/darktable -> darktable-5.6.2
+drwxrwxr-x 1 pj pj 22 Sep 26 10:51 /home/pj/programmer/darktable-5.6.2
 ```
 
 This stable path is also useful for desktop integration, as GNOME launchers and icons can continue to reference `~/programmer/darktable` when switching between installed darktable versions.
@@ -279,7 +282,7 @@ The same setup can be used to compile darktable Git master:
 
 ```
 git clone https://github.com/per2jensen/dt-on-ubuntu.git
-cd dt-on-ubuntu/26.04/DT561
+cd dt-on-ubuntu/26.04/DT562
 chmod u+x master_compile.sh
 ./master_compile.sh
 ```
