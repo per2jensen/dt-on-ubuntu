@@ -1,0 +1,24 @@
+#! /bin/bash
+
+# Adjust variable to your liking, if you want to run the compile script
+# directly on your machine
+
+NIGHTLY="$HOME/tmp/nightly"
+
+# use git master
+export RELEASE=master
+
+# Folder which already contains a darktable git checkout or should be used for a fresh one 
+export DT_SRC_FOLDER="${NIGHTLY}/git/darktable"
+
+export LOG="${NIGHTLY}/DT-$(date +%F).log"
+
+export INSTALL_PREFIX="${NIGHTLY}/darktable-nightly"
+
+VM_NAME=ubuntu2604-DTcompile-nightly
+VM_SIZE=15G
+VM_IMAGE=26.04
+
+DT_COMPILE_SCRIPT=DTcompile.sh
+_COMPILE=_compile.sh
+
