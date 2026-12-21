@@ -64,7 +64,7 @@ fi
 
 # update lensfun db, 
 # https://discuss.pixls.us/t/darktable-4-2-lens-correction-finds-my-lens-but-not-camera/34990
-lensfun-update-data  || echo "lensfun-update-data failed, continuing anyway"
+#lensfun-update-data  || echo "lensfun-update-data failed, continuing anyway"
 
 mkdir -p "$DT_SRC_FOLDER"
 
@@ -77,6 +77,7 @@ if [[ ! -e "$DT_SRC_FOLDER/.git"  ]]; then
 fi
 
 cd "$DT_SRC_FOLDER"
+git pull
 git checkout "${RELEASE}" 2>&1|tee -a "$LOG"
 
 if [[ "${RELEASE}"  == "master" ]]; then

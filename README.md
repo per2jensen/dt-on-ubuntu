@@ -51,10 +51,10 @@ darktable is installed inside the VM under:
 
 # Current tested release
 
-The current tested release is:
+The currentiy tested release is:
 
 ```
-darktable 5.6.2
+darktable 5.8.0
 Ubuntu 26.04.1 LTS
 ```
 
@@ -68,20 +68,19 @@ AI support is enabled.
 
 The resulting build reports:
 
-```
-darktable 5.6.2 [linux]
+```bash
+darktable 5.8.0 [linux x64 sse2 reldebinfo]
 Copyright (C) 2012-2026 Johannes Hanika and other contributors.
 
 Compile options:
-  Bit depth              -> 64 bit
   Exiv2                  -> 0.28.8
   Lensfun                -> 0.3.4
-  Debug                  -> DISABLED
-  SSE2 optimizations     -> ENABLED
   OpenMP                 -> ENABLED
   OpenCL                 -> ENABLED
-  Lua                    -> ENABLED  - API version 9.7.0
+  OpenCV                 -> ENABLED  - HDR bracket auto-alignment is available
+  Lua                    -> ENABLED  - API version 9.8.0
   Colord                 -> ENABLED
+  Wayland color mgmt     -> ENABLED
   gPhoto2                -> ENABLED  - Camera tethering is available
   OSMGpsMap              -> ENABLED  - Map view is available
   GMIC                   -> ENABLED  - Compressed LUTs are supported
@@ -90,7 +89,7 @@ Compile options:
   libavif                -> ENABLED
   libheif                -> ENABLED
   libjxl                 -> ENABLED
-  LibRaw                 -> ENABLED  - Version 0.22.0-Release
+  LibRaw                 -> ENABLED  - Version 0.23.0-Snapshot202611
   OpenJPEG               -> ENABLED
   OpenEXR                -> ENABLED
   WebP                   -> ENABLED
@@ -98,11 +97,12 @@ Compile options:
 
 See https://www.darktable.org/resources/ for detailed documentation.
 See https://github.com/darktable-org/darktable/issues/new/choose to report bugs.
+
 ```
 
 Release:
 
-https://github.com/per2jensen/dt-on-ubuntu/releases/tag/DT562-2604
+https://github.com/per2jensen/dt-on-ubuntu/releases/tag/DT580-2604
 
 # What the scripts do
 
@@ -118,13 +118,13 @@ The VM installation script:
 * installs darktable
 * runs `darktable --version` to show the resulting feature set
 
-# How to compile darktable 5.6.2 for Ubuntu 26.04 in a VM
+# How to compile darktable 5.8.0 for Ubuntu 26.04 in a VM
 
 Clone the repository:
 
 ```
 git clone https://github.com/per2jensen/dt-on-ubuntu.git
-cd dt-on-ubuntu/26.04/DT562
+cd dt-on-ubuntu/26.04/DT58
 ```
 
 Make the launcher executable:
@@ -167,10 +167,10 @@ To enter the VM:
 multipass shell ubuntu2604-DTcompile
 ```
 
-The build log for darktable 5.6.2 is:
+The build log for darktable 5.8.0 is:
 
 ```bash
-less DT-5.6.2.log
+less DT-5.8.0.log
 ```
 
 The log contains the output from configuration and compilation.
@@ -193,15 +193,15 @@ Then run:
 My builds are installed in versioned directories under `~/programmer`, for example:
 
 ```text
-~/programmer/darktable-5.6.2
+~/programmer/darktable-5.8.0
 ```
 
 I use a stable symbolic link, `~/programmer/darktable`, to select the version currently in use:
 
 ```text
 $ ls -ld ~/programmer/darktable*
-lrwxrwxrwx 1 pj pj 15 Aug 31 21:10 /home/pj/programmer/darktable -> darktable-5.6.2
-drwxrwxr-x 1 pj pj 22 Sep 26 10:51 /home/pj/programmer/darktable-5.6.2
+lrwxrwxrwx 1 pj pj 15 Dec 21 14:22 darktable -> darktable-5.8.0
+drwxrwxr-x 1 pj pj 22 Dec 21 14:20 darktable-5.8.0
 ```
 
 This stable path is also useful for desktop integration, as GNOME launchers and icons can continue to reference `~/programmer/darktable` when switching between installed darktable versions.
@@ -278,14 +278,26 @@ With this arrangement, the GNOME launcher and icon continue to reference the sta
 
 # Follow Git master
 
-The same setup can be used to compile darktable Git master:
+The same stype of setup can be used to compile darktable Git master:
 
-```
+It is deployed away from the usual location: NIGHTLY="$HOME/tmp/nightly"
+
+The  `run-nightly.sh`script ensures you are not messing with the day to day configuration files:
+
+"$INSTALL_PREFIX/bin/darktable" --configdir "$NIGHTLY/config"
+
+```bash
 git clone https://github.com/per2jensen/dt-on-ubuntu.git
-cd dt-on-ubuntu/26.04/DT562
-chmod u+x master_compile.sh
-./master_compile.sh
+cd dt-on-ubuntu/26.04/nightly
+chmod u+x *.sh
+./DTcompile.sh
 ```
+
+```bash
+./run-nightly.sh
+```
+
+
 
 Edit the variables in `envvars` to match your preferred source and installation locations.
 
